@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Task Board</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Project 6</p>
+        <h1>Kanban Task Board</h1>
+      </div>
+      <div class="header-actions" aria-label="Board actions">
+        <button class="icon-button" id="exportBoardBtn" type="button" title="Export board" aria-label="Export board">
+          <span aria-hidden="true">↓</span>
+        </button>
+        <label class="icon-button file-action" title="Import board" aria-label="Import board">
+          <span aria-hidden="true">↑</span>
+          <input id="importBoardInput" type="file" accept="application/json" />
+        </label>
+        <button class="icon-button danger" id="resetBoardBtn" type="button" title="Reset board" aria-label="Reset board">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="toolbar" aria-label="Board filters and column creation">
+        <label class="search-field">
+          <span class="visually-hidden">Search cards</span>
+          <input id="searchInput" type="search" placeholder="Search cards, labels, people..." autocomplete="off" />
+        </label>
+        <form class="add-column-form" id="addColumnForm">
+          <label class="visually-hidden" for="columnTitleInput">New column title</label>
+          <input id="columnTitleInput" type="text" placeholder="New column" maxlength="28" />
+          <button type="submit">Add Column</button>
+        </form>
+      </section>
+
+      <section class="board" id="board" aria-live="polite"></section>
+    </main>
+
+    <template id="columnTemplate">
+      <article class="column" data-column-id="">
+        <header class="column-header">
+          <div>
+            <h2 class="column-title"></h2>
+            <p class="column-count"></p>
+          </div>
+          <button class="icon-button delete-column" type="button" title="Delete column" aria-label="Delete column">
+            <span aria-hidden="true">×</span>
+          </button>
+        </header>
+        <div class="cards" data-card-list=""></div>
+        <form class="add-card-form">
+          <label>
+            <span class="visually-hidden">Card title</span>
+            <input class="card-text-input" type="text" placeholder="Add a task..." maxlength="90" />
+          </label>
+          <div class="card-meta-inputs">
+            <label>
+              <span class="visually-hidden">Label</span>
+              <select class="card-label-input">
+                <option value="Design">Design</option>
+                <option value="Build">Build</option>
+                <option value="Review">Review</option>
+                <option value="Bug">Bug</option>
+                <option value="Research">Research</option>
+              </select>
+            </label>
+            <label>
+              <span class="visually-hidden">Due date</span>
+              <input class="card-due-input" type="date" />
+            </label>
+          </div>
+          <button type="submit">Add Card</button>
+        </form>
+      </article>
+    </template>
+
+    <template id="cardTemplate">
+      <article class="card" draggable="true" data-card-id="">
+        <div class="card-topline">
+          <span class="label-dot" aria-hidden="true"></span>
+          <span class="card-label"></span>
+          <div class="card-actions">
+            <button class="icon-button edit-card" type="button" title="Edit card" aria-label="Edit card">
+              <span aria-hidden="true">✎</span>
+            </button>
+            <button class="icon-button delete-card danger" type="button" title="Delete card" aria-label="Delete card">
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+        </div>
+        <p class="card-text"></p>
+        <div class="card-footer">
+          <span class="card-assignee"></span>
+          <time class="card-due"></time>
+        </div>
+        <div class="mobile-move"></div>
+      </article>
+    </template>
+
+    <dialog id="editDialog">
+      <form id="editCardForm" method="dialog">
+        <header class="dialog-header">
+          <h2>Edit Card</h2>
+          <button class="icon-button" id="closeEditDialog" type="button" title="Close" aria-label="Close">
+            <span aria-hidden="true">×</span>
+          </button>
+        </header>
+        <input type="hidden" id="editColumnId" />
+        <input type="hidden" id="editCardId" />
+        <label>
+          Task
+          <textarea id="editText" rows="4" maxlength="220" required></textarea>
+        </label>
+        <div class="dialog-grid">
+          <label>
+            Label
+            <select id="editLabel">
+              <option value="Design">Design</option>
+              <option value="Build">Build</option>
+              <option value="Review">Review</option>
+              <option value="Bug">Bug</option>
+              <option value="Research">Research</option>
+            </select>
+          </label>
+          <label>
+            Due
+            <input id="editDue" type="date" />
+          </label>
+        </div>
+        <label>
+          Assignee
+          <input id="editAssignee" type="text" maxlength="32" />
+        </label>
+        <button class="primary-action" value="default" type="submit">Save Changes</button>
+      </form>
+    </dialog>
+
+    <script src="js/state.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/dragdrop.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
